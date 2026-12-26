@@ -23,8 +23,8 @@ def all_tasks(db:Session = Depends(get_db)):
 #     return controller.all_tasks(db,user)
 
 @router.post("/create", response_model=TaskResponseSchema, status_code=status.HTTP_201_CREATED)
-def create_task(body: TaskSchema, db:Session = Depends(get_db),user:Users = Depends(is_auth)):
-    return controller.create_task(body, db, user)
+def create_task(body: TaskSchema, db:Session = Depends(get_db)):
+    return controller.create_task(body, db)
 
 @router.put("/update/{task_id}", response_model=TaskResponseSchema, status_code=status.HTTP_201_CREATED)
 def update_task(task_id:int, body:UpdateTaskSchema, db:Session = Depends(get_db),user:Users = Depends(is_auth)):

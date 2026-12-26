@@ -6,25 +6,25 @@ from datetime import datetime
 
 
 class Tstatus(str, Enum):
-    PENDING = "PENDING"
-    IN_PROGRESS = "IN_PROGRESS"
-    COMPLETED = "COMPLETED"
+    PENDING = "Pending"
+    IN_PROGRESS = "In_Progress"
+    COMPLETED = "Completed"
 
 class Tpriority(str, Enum):
-    LOW = "LOW"
-    MEDIUM = "MEDIUM"
-    HIGH = "HIGH"
+    LOW = "Low"
+    MEDIUM = "Medium"
+    HIGH = "High"
 
 class Tcategory(str, Enum):
-    WORK = "WORK"
-    PERSONAL = "PERSONAL"
-    SHOPPING = "SHOPPING"
-    OTHERS = "OTHERS"
+    WORK = "Work"
+    PERSONAL = "Personal"
+    SHOPPING = "Shopping"
+    OTHERS = "Others"
 
 class Tags(str, Enum):
-    IMPORTANT = "IMPORTANT"
-    URGENT = "URGENT"
-    CONFIDENTIAL = "CONFIDENTIAL"
+    IMPORTANT = "Important"
+    URGENT = "Urgent"
+    CONFIDENTIAL = "Confidential"
 
 
 class Task(Base):

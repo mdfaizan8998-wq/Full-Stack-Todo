@@ -30,7 +30,7 @@ def all_tasks(db:Session):
 
 #     return tasks
 
-def create_task(body: TaskSchema, db:Session, user:Users):
+def create_task(body: TaskSchema, db:Session):
 
     task = Task(
         title = body.title,
@@ -40,7 +40,6 @@ def create_task(body: TaskSchema, db:Session, user:Users):
         category = body.category,
         due_date = body.due_date,
         tags = body.tags,
-        user_id = user.id
 
     )
 
@@ -49,6 +48,25 @@ def create_task(body: TaskSchema, db:Session, user:Users):
     db.refresh(task)
 
     return task
+# def create_task(body: TaskSchema, db:Session, user:Users):
+
+#     task = Task(
+#         title = body.title,
+#         description = body.description,
+#         status = body.status,
+#         priority = body.priority,
+#         category = body.category,
+#         due_date = body.due_date,
+#         tags = body.tags,
+#         user_id = user.id
+
+#     )
+
+#     db.add(task)
+#     db.commit()
+#     db.refresh(task)
+
+#     return task
 
 def update_task(task_id:int, body: UpdateTaskSchema, db:Session, user:Users):
 
