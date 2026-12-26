@@ -16,7 +16,7 @@ def task_by_id(task_id:int, db:Session, user:Users):
 
 
 def all_tasks(db:Session):
-    tasks = db.query(Task).all()
+    tasks = db.query(Task).order_by(Task.id.desc()).all()
    
     if not tasks:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="No tasks found")

@@ -4,7 +4,7 @@ from datetime import datetime
 
 class TaskSchema(BaseModel):
     title : str
-    description : str
+    description : str | None = None
     status : Tstatus
     priority : Tpriority
     category : Tcategory
