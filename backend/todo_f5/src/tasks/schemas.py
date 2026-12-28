@@ -14,7 +14,7 @@ class TaskSchema(BaseModel):
 
 
 class TaskResponseSchema(BaseModel):
-    id : int
+    id: int
     title : str
     description : str | None = None
     status : Tstatus
@@ -27,6 +27,7 @@ class TaskResponseSchema(BaseModel):
 
 
 class UpdateTaskSchema(BaseModel):
+    id : int
     title : str | None = None
     description : str | None = None
     status : Tstatus | None = None
