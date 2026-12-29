@@ -31,5 +31,8 @@ def update_task(task_id:int, body:UpdateTaskSchema, db:Session = Depends(get_db)
     return controller.update_task(task_id, body, db)
 
 @router.delete("/delete/{task_id}",response_model=None, status_code=status.HTTP_204_NO_CONTENT)
-def delete_task(task_id:int, db:Session = Depends(get_db),user:Users = Depends(is_auth)):
-    return controller.delete_task(task_id, db,user)
+def delete_task(task_id:int, db:Session = Depends(get_db)):
+    return controller.delete_task(task_id, db)
+# @router.delete("/delete/{task_id}",response_model=None, status_code=status.HTTP_204_NO_CONTENT)
+# def delete_task(task_id:int, db:Session = Depends(get_db),user:Users = Depends(is_auth)):
+#     return controller.delete_task(task_id, db,user)

@@ -109,9 +109,9 @@ def update_task(task_id:int, body: UpdateTaskSchema, db:Session):
 
 #     return task
 
-def delete_task(task_id:int, db:Session,user:Users):
+def delete_task(task_id:int, db:Session):
 
-    task = db.query(Task).where(Task.id == task_id, Task.user_id == user.id).first()
+    task = db.query(Task).where(Task.id == task_id).first()
 
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
@@ -120,3 +120,14 @@ def delete_task(task_id:int, db:Session,user:Users):
     db.commit()
 
     return None
+# def delete_task(task_id:int, db:Session,user:Users):
+
+#     task = db.query(Task).where(Task.id == task_id, Task.user_id == user.id).first()
+
+#     if not task:
+#         raise HTTPException(status_code=404, detail="Task not found")
+    
+#     db.delete(task)
+#     db.commit()
+
+#     return None

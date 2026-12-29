@@ -9,6 +9,7 @@ app = FastAPI(title="Task Management API", description="API for managing tasks",
 Base.metadata.create_all(engine)
 origins = [
     "http://localhost:3000",
+    "http://localhost:3001",
         # "http://localhost:5501",
 ]
 
