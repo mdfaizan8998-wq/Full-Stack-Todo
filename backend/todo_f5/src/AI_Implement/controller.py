@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from src.users.models import Users
 
 
-def automate_tasks(body:schema, db:Session, user:Users ):
+def automate_tasks(body:schema,):
     
     result = graph.invoke({
         "message": body.message,

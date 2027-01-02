@@ -1,9 +1,10 @@
 from langgraph.graph import StateGraph, START, END
 from langchain_groq import ChatGroq
 from src.AI_Implement.Schemas import IState
-
+from sqlalchemy.orm import Session
 from src.utils.settings import settings
-
+from src.tasks.models import Task
+from src.utils.db import LocalSession
 
 llm = ChatGroq(
     model = "openai/gpt-oss-20b",
@@ -11,6 +12,8 @@ llm = ChatGroq(
 )
 
 def chatbot(state:IState):
+    with LocalSession() as db:
+        tasks = db.query(Task).all()
     prompt = f""" 
    You are Zara, a smart, friendly and professional AI Todo Assistant.
 
@@ -134,6 +137,8 @@ Always determine the user's intent automatically.
 User Message
 
 {state["message"]}
+If user ask about his Tasks then read the 
+User Tasks: {tasks} and give the ans according to this.
 """
 
 

@@ -12,5 +12,5 @@ ai = APIRouter(tags=["AI-Tasks Management"])
 
 
 @ai.post("/ai", status_code=status.HTTP_201_CREATED)
-def automate_tasks(body:schema, db:Session = Depends(get_db), user:Users = Depends(is_auth)):
-    return controller.automate_tasks(body,db,user)
+def automate_tasks(body:schema, ):
+    return controller.automate_tasks(body)
